@@ -180,6 +180,8 @@ MOOD_VOICES = {
     "serene":     (("flute", "pluck"),       ("choir", "string"),  ("bass",)),
     "grand":      (("brass", "choir"),       ("organ", "choir"),   ("bass",)),
     "wondrous":   (("mallet", "bell"),       ("string", "choir"),  ("bass", "pluck")),
+    "festive":    (("bell", "mallet", "brass"), ("organ", "pluck"),  ("bass",)),
+    "wintry":     (("bell", "flute"),        ("string", "choir"),  ("bass", "pluck")),
 }
 
 

@@ -168,6 +168,16 @@ MOODS = {
                         bpm=0.95, rhythms=(2, 4, 6, 10), arp=2, duty=1, drums=0,
                         octave=2, contour=+1, vib=0.011, span=6, cadences=("plagal","deceptive"),
                         contours=("arch","ascending","valley"), seventh=0.3),
+    # The two seasonal ones (tools/season.py): bright and dancing, and still
+    # and cold. Major-family only - a festive track in phrygian is a joke.
+    "festive":     dict(scales=("major", "mixolydian"), progs=([0, 3, 4, 0], [0, 5, 3, 4]),
+                        bpm=1.10, rhythms=(1, 3, 5, 6), arp=2, duty=2, drums=0,
+                        octave=1, contour=+1, vib=0.006, span=4, cadences=("authentic", "plagal"),
+                        contours=("arch", "ascending", "terraced"), seventh=0.15),
+    "wintry":      dict(scales=("lydian", "major", "dorian"), progs=([0, 5, 3, 4], [0, 3, 0, 4]),
+                        bpm=0.80, rhythms=(8, 9, 2, 10), arp=4, duty=1, drums=0,
+                        octave=2, contour=0, vib=0.010, span=4, cadences=("plagal", "deceptive"),
+                        contours=("arch", "static", "valley"), seventh=0.35),
 }
 DEFAULT_MOOD = "mysterious"
 
@@ -188,6 +198,8 @@ MOOD_WORDS = [
     ("grand", ("grand", "vast", "epic", "monument", "cathedral", "immense", "awe")),
     ("wondrous", ("wonder", "wondrous", "shimmer", "glitter", "magic", "arcane", "treasure")),
     ("mysterious", ("mystery", "mysterious", "curious", "secret", "hidden", "riddle", "unknown")),
+    ("festive", ("festive", "christmas", "xmas", "jolly", "holiday", "sleigh", "yule", "noel")),
+    ("wintry", ("wintry", "winter", "snow", "frost", "icy", "december", "midwinter")),
     ("playful", ("playful", "cheerful", "jaunty", "whimsic", "bright", "village", "merry")),
     ("serene", ("serene", "calm", "quiet", "gentle", "peace", "contemplat", "reflect", "still")),
 ]

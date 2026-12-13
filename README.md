@@ -44,6 +44,9 @@ you get coffee.
   **40 style guides** (`--style impact,dry`, `ambience,big`, `ui,small`…) kept in `sounds.json`.
 - **Seamless loops** (`--loop`) that really loop: the model's composed ending is found and cut
   so the last sample runs into the first.
+- **Holiday music packs** (`tools/season.py`): public-domain carols arranged anew in eight
+  styles, chip and FM originals, original songs and instrumentals; rated in a browser page, the
+  picks copied into an app's music folder with a README. One recipe per holiday, any year.
 - **Steer with a reference** (`--ref`): make a sound like one you have, from close variation to
   loosely inspired; keep its tempo, key and length (`--ref-match`) or match its tone (`--match-tone`).
 
@@ -945,6 +948,58 @@ sees them under another path, say so with `SOUNDMON_PATH_MAP="INDEXED=HERE"` (se
 reading goes through the map. A file's date and size are what tell the index it's unchanged, so a
 share and the disk it serves agree.
 
+### Holiday music packs (`tools/season.py`)
+
+A whole season of music for an app's playlist — DRAW's Christmas 2026 pack was made
+this way — from one recipe, `seasons/<holiday>.json`:
+
+- **Carols arranged anew.** Only public-domain tunes, each named with who wrote it and
+  when (no `pd`, no arrangement). `arrange.py` takes the melody alone — read from a
+  source MIDI or typed in — harmonizes it in its key, and writes a new General MIDI
+  arrangement in each of eight styles: music box, sleigh ride, chiptune, fireside jazz,
+  cathedral, orchestral, synthwave, winter folk. The tune sets the tempo, the style only
+  leans. Chiptune versions are also rendered on the 2A03 (`.ogg` + `.mod`).
+- **Originals** from the chip and FM composers (`--chip`, `--opl`), **songs** with
+  original lyrics (`--song`), **instrumentals** (`--music`).
+- **A rater**: every candidate as a levelled mp3 preview (MIDI heard through OPL3 FM,
+  the way DRAW plays it), on a page where you give each 1–5 stars.
+- **Promote**: the 4- and 5-star picks copied into `<app>/SEASONS/<HOLIDAY>/<YEAR>/`
+  with readable names and a README listing what each file is.
+
+**Reproducing the Christmas 2026 pack** — the recipe, the ratings
+(`seasons/picks/christmas-2026.json`) and every seed are in the repo, so this makes it
+again and copies the same 31 picks into DRAW:
+
+```bash
+tools/season.py christmas --year 2026 --server rtx all promote
+```
+
+`all` is derive → compose → songs → beds → previews → rater; each step skips what is
+already on disk, so it is also how to resume. Work goes to
+`~/soundmon-gallery/seasons/CHRISTMAS/2026/`. Two things live outside the repo: the
+source MIDIs the carols are read from (the recipe's `sources` folder, `--sources` to
+point elsewhere; only the files the recipe names are read, and the typed-in tunes need
+none), and the GPU — songs and instrumentals need a ComfyUI box with the song and SA3
+models, **started with `--force-fp32`**. The CPU parts come out the same: the carol MIDIs,
+MODs and RADs byte for byte, the OGGs sample for sample (only the random stream number
+in an OGG's header differs). Songs and instrumentals are rendered with the same seeds,
+so the same models should give the same music, but a different GPU or ComfyUI version
+may not match exactly.
+
+**Next year** is the same command with `--year 2027`: the year is in every identity,
+so the same recipe gives new takes — other tempos inside each tune's range, other key
+changes, other originals, other seeds. **Another holiday** is a new recipe: copy
+`seasons/christmas.json`, and follow `.claude/skills/season-pack/SKILL.md`, which
+covers reading a tune out of a hobbyist MIDI file (named melody part, bar ranges,
+pickup, metre fixes) and checking it against the tune you know.
+
+```bash
+tools/season.py christmas --year 2026 show                 # what every source file is used for
+tools/season.py christmas --year 2026 show silent-night    # one tune, bar by bar: chords | melody
+tools/season.py christmas --year 2026 rater                # rebuild the rater page (publish it to rate)
+tools/season.py christmas --year 2026 promote picks.json   # the rater's JSON; kept as seasons/picks/
+```
+
 ### Compressing output (`--ogg`)
 
 WAV is the default because it is lossless and every tool reads it. When size
@@ -1379,6 +1434,11 @@ soundmon/
 ├── similar.py                 --index / --similar / --find: the library index (SQLite), DSP fingerprints, filters
 ├── tags.py                    what a sound is from its own words: tags, loop/one-shot, tempo, key
 ├── listen.py                  --listen / --describe: CLAP hears the library, learns its tags (optional)
+├── arrange.py                 season packs: a melody out of a MIDI (or typed), harmonized, arranged in 8 styles
+├── seasons/
+│   ├── christmas.json         a holiday's recipe: tunes (public domain only), originals, songs, instrumentals
+│   ├── rater.html             the rater page template (1-5 stars per candidate)
+│   └── picks/                 the ratings that made each pack (christmas-2026.json)
 ├── sounds.json                --style guide snippets (edit / add your own)
 ├── sa3_reprompt.json          the four Qwen system prompts, verbatim from ComfyUI
 ├── servers.example.json       template for --server aliases (copy to servers.json)
@@ -1389,7 +1449,9 @@ soundmon/
 │   ├── sets.py                Sets: manifest → takes per key → picks → export into a game
 │   └── index.html             the page (no build step, no CDN)
 ├── .claude/skills/create-release/   the release checklist (selfcheck, fp32 + smoke render, tag, notes)
+├── .claude/skills/season-pack/      how to make a holiday pack (new holiday, new year, reading tunes)
 ├── tools/
+│   ├── season.py              holiday music packs: derive, compose, songs, beds, previews, rater, promote
 │   ├── selfcheck.py           offline invariants — run after touching an engine or the job lifecycle
 │   ├── spectral-check.py      measure spectral cutoff — catches hollow output
 │   ├── stems.py               a finished track → stems, loops, one-shots, FX (INFINITE-SAMPLES.md)

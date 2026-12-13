@@ -1,0 +1,170 @@
+{
+  "_about": "A season recipe for tools/season.py. Everything a holiday's pack is made from, in one place, so next year is: drop new source MIDIs in a folder, add or retune entries here, run season.py again. The YEAR is not in here on purpose - it is passed on the command line and goes into every identity, so 2027 makes different takes from the same recipe.",
+  "holiday": "CHRISTMAS",
+  "sources": "~/Downloads/XMAS-2026",
+  "_sources": "The folder of source MIDIs the tunes are read from (--sources overrides). Only the files named in `tunes` are read; it is not in the repo, because most of what is in it is someone else's work. Typed-in tunes (`notes`) need no folder.",
+  "label": "Christmas",
+  "emoji": ["🎄", "⛄", "❄️", "🎅", "🎁", "🔔", "⭐", "🦌", "🕯️", "🍪"],
+
+  "_tunes": "Public-domain tunes, arranged anew by arrange.py in every style. `pd` names who wrote it and when - a tune with no pd line is never arranged. `file` + `parts`/`lo`/`hi`/`bars` read it from a MIDI in the sources folder (run `season.py christmas show TUNE` to see what was read, and check it against the tune you know); `notes` types it in instead (arrange.parse_notes). The melody part is NAMED here, never guessed (see arrange.py). `tempo` is the tune's natural felt beat per minute, [slowest, quickest] (a quarter in x/4, a dotted quarter in 6/8 and 3/8): every style plays inside it, cathedral at the slow end, sleigh ride at the quick end.",
+  "tunes": {
+    "silent-night": {
+      "tempo": [42, 58],
+      "title": "Silent Night", "pd": "Franz Gruber, 1818",
+      "file": "s-night.mid", "parts": ["t3"], "lo": 55, "hi": 90, "bars": [2, 14]
+    },
+    "bethlehem": {
+      "tempo": [66, 96],
+      "title": "O Little Town of Bethlehem", "pd": "Lewis Redner, 1868",
+      "file": "bethlhm.mid", "parts": ["t1"], "lo": 60, "hi": 96, "bars": [1, 17], "pickup": 1
+    },
+    "what-child": {
+      "tempo": [88, 128],
+      "title": "What Child Is This", "pd": "Greensleeves, 16th century",
+      "file": "whatchld.mid", "parts": ["t20"], "lo": 40, "hi": 80, "bars": [5, 36], "pickup": 1,
+      "key": "F minor"
+    },
+    "we-three-kings": {
+      "tempo": [34, 48],
+      "title": "We Three Kings", "pd": "John Henry Hopkins Jr., 1857",
+      "file": "wtkm.mid", "parts": ["t1"], "lo": 55, "hi": 90, "bars": [4, 27],
+      "key": "G minor", "end_home": false,
+      "_note": "verse only: the refrain in this sequence is buried in right-hand chords"
+    },
+    "god-rest-ye": {
+      "tempo": [92, 138],
+      "title": "God Rest Ye Merry Gentlemen", "pd": "English traditional, 18th century",
+      "file": "grymgcs.mid", "parts": ["t1"], "lo": 55, "hi": 84, "bars": [1, 25], "pickup": 1,
+      "key": "G minor"
+    },
+    "o-holy-night": {
+      "tempo": [48, 64],
+      "title": "O Holy Night", "pd": "Adolphe Adam, 1847",
+      "file": "holynit1.mid", "parts": ["t1"], "lo": 55, "hi": 90, "bars": [1, 27]
+    },
+    "we-wish-you": {
+      "tempo": [116, 164],
+      "title": "We Wish You a Merry Christmas", "pd": "English traditional",
+      "file": "wewishu.mid", "parts": ["c1"], "lo": 60, "hi": 84,
+      "meter": "3/4", "stretch": 1.3333333, "shift": 1, "quantize": 0.5,
+      "bars": [[2, 10], [18, 26]], "pickup": 1,
+      "_note": "played in live against a 4/4 click: really 3/4, one beat = 0.75 file quarters. Verse, then 'Good tidings'."
+    },
+    "first-noel": {
+      "tempo": [88, 124],
+      "title": "The First Noel", "pd": "Cornish traditional, 1823",
+      "file": "noel.mid", "parts": ["c3"], "lo": 55, "hi": 90, "bars": [10, 34], "pickup": 2,
+      "key": "D major", "harmony": "melody",
+      "_note": "the sequence drones on D under everything, so chords come from the tune"
+    },
+    "deck-the-halls": {
+      "tempo": [100, 144],
+      "title": "Deck the Halls", "pd": "Welsh traditional",
+      "meter": "4/4", "key": "F major",
+      "notes": "C5:1.5 Bb4:.5 A4:1 G4 | F4 G4 A4 F4 | G4:.5 A4 Bb4 G4 A4:1.5 G4:.5 | F4:1 E4 F4:2 | C5:1.5 Bb4:.5 A4:1 G4 | F4 G4 A4 F4 | G4:.5 A4 Bb4 G4 A4:1.5 G4:.5 | F4:1 E4 F4:2 | G4:1.5 A4:.5 Bb4:1 G4 | A4:1.5 Bb4:.5 C5:1 G4 | A4:.5 B4 C5:1 D5:.5 E5 F5:1 | E5 D5 C5:2 | C5:1.5 Bb4:.5 A4:1 G4 | F4 G4 A4 F4 | D5:.5 D5 D5 D5 C5:1.5 Bb4:.5 | A4:1 G4 F4:2",
+      "chords": "F | F | C7 F | F C7 F F | F | F | C7 F | F C7 F F | C7 | F C | Dm G7 | C C7 | F | F | Bb C7 | F C7 F F",
+      "_note": "typed in: no channel of deckthe.mid carries the tune cleanly (it is split across six, under ornaments)"
+    },
+    "jingle-bells": {
+      "tempo": [112, 168],
+      "title": "Jingle Bells", "pd": "James Lord Pierpont, 1857",
+      "meter": "4/4", "key": "G major",
+      "notes": "D4:1 B4 A4 G4 | D4:3 D4:.5 D4 | D4:1 B4 A4 G4 | E4:4 | E4:1 C5 B4 A4 | F#4:4 | D5:1 D5 C5 A4 | B4:4 | D4:1 B4 A4 G4 | D4:4 | D4:1 B4 A4 G4 | E4:3 E4:1 | E4 C5 B4 A4 | D5 D5 D5 D5 | E5 D5 C5 A4 | G4:2 D5:2 | B4:1 B4 B4:2 | B4:1 B4 B4:2 | B4:1 D5 G4:1.5 A4:.5 | B4:4 | C5:1 C5 C5:1.5 C5:.5 | C5:1 B4 B4 B4:.5 B4 | B4:1 A4 A4 B4 | A4:2 D5:2 | B4:1 B4 B4:2 | B4:1 B4 B4:2 | B4:1 D5 G4:1.5 A4:.5 | B4:4 | C5:1 C5 C5:1.5 C5:.5 | C5:1 B4 B4 B4:.5 B4 | D5:1 D5 C5 A4 | G4:4",
+      "chords": "G | G | G | C | Am | D7 | D7 | G | G | G | G | C | Am | D7 | D7 | G | G | G | G | G | C | G | A7 | D7 | G | G | G | G | C | G | D7 | G",
+      "_note": "typed in: the folder only has someone's tracker module of it"
+    }
+  },
+
+  "_skipped": "Public domain, but not read cleanly from these sequences yet - fix the entry and they join next run.",
+  "skipped": {
+    "avemar~1.mid": "Ave Maria (Schubert): the file's 3/4 grid is not the music's; needs meter/stretch like we-wish-you",
+    "awayin~2.mid": "Away in a Manger: chordal piano, 4/4 grid on a 3/4 tune; the skyline mixes voices",
+    "deckthe.mid": "Deck the Halls: the tune is split across six channels under ornaments - typed in instead (tunes.deck-the-halls)",
+    "bells_gm.mid": "Carol of the Bells (Leontovych tune): this sequence is ostinato under counter-lines; type the tune in instead"
+  },
+
+  "_inspire_only": "Still in copyright. Their sequences are never read for notes; they are here so the folder is fully accounted for, and their FEEL (tempo, groove, instruments) is what the originals below borrow.",
+  "inspire_only": {
+    "slayride.mid": "Sleigh Ride (Leroy Anderson, 1948) - trotting woodblocks, sleigh bells, brass",
+    "silvbell.mid": "Silver Bells (Livingston/Evans, 1950) - a slow waltz",
+    "to_town.mid": "Santa Claus Is Comin' to Town (Coots/Gillespie, 1934) - swing",
+    "white.mid": "White Christmas (Irving Berlin, 1942) - a crooner ballad",
+    "drumrboy.mid": "The Little Drummer Boy (Davis, 1941) - a snare ostinato march",
+    "chestnuts.xm": "The Christmas Song (Torme/Wells, 1945) - and somebody's module of it",
+    "jingle.mod": "someone's module of Jingle Bells - the tune itself is typed in above",
+    "silent_night_f_o_s.xm": "someone's module of Silent Night - the tune comes from s-night.mid"
+  },
+
+  "styles": ["musicbox", "sleighride", "chiptune", "fireside", "cathedral", "orchestral", "synthwave", "celtic"],
+  "chip_styles": ["chiptune"],
+
+  "_originals": "Composed from nothing by soundmon's own composer (chip.compose): each name is a different piece, the year makes them different again. chip = 2A03 (OGG + MOD), opl = AdLib FM (OGG + RAD).",
+  "originals": [
+    {"name": "snowfall-over-the-village", "mood": "wintry", "seconds": 96, "engines": ["chip", "opl"]},
+    {"name": "jingle-gallop", "mood": "festive", "seconds": 80, "bpm": 150, "engines": ["chip", "opl"]},
+    {"name": "toyshop-after-midnight", "mood": "festive", "seconds": 90, "bpm": 132, "engines": ["chip", "opl"]},
+    {"name": "frost-on-the-window", "mood": "wintry", "seconds": 100, "engines": ["chip", "opl"]},
+    {"name": "gingerbread-march", "mood": "festive", "seconds": 84, "bpm": 120, "engines": ["chip", "opl"]},
+    {"name": "northern-lights", "mood": "wintry", "seconds": 110, "bpm": 96, "engines": ["opl"]},
+    {"name": "elves-on-the-night-shift", "mood": "festive", "seconds": 76, "bpm": 160, "engines": ["chip"]},
+    {"name": "candle-in-the-attic", "mood": "wintry", "seconds": 100, "bpm": 84, "engines": ["chip"]},
+    {"name": "sleigh-bells-at-dawn", "mood": "festive", "seconds": 90, "bpm": 144, "engines": ["opl"]},
+    {"name": "the-last-present", "mood": "wintry", "seconds": 96, "bpm": 90, "engines": ["opl"]}
+  ],
+
+  "_songs": "Original songs with sung lyrics (ACE-Step, --song). `style` is the genre/instrument/voice description ACE-Step is conditioned on.",
+  "songs": [
+    {"name": "snow-on-the-rooftop", "title": "Snow on the Rooftop", "seconds": 150, "bpm": 160, "key": "C major",
+     "style": "1950s rock and roll christmas song, boogie-woogie piano, tenor saxophone, upright bass, sleigh bells, energetic male vocal",
+     "lyrics": "[verse]\nSnow on the rooftop, lights on the tree\nGrandma has cocoa for you and for me\nThe radio's humming, the cat's in a box\nDaddy is dancing in mismatched socks\n\n[chorus]\nRock around the fireplace, ring that bell\nChristmas is coming and all is well\nShake off the cold and kick off your shoes\nThere's no such thing as the wintertime blues\n\n[verse]\nCookies are cooling on every tray\nUncle Ray's telling the same old play\nThe snowman is leaning, he's had a long night\nBut his carrot nose is pointing just right\n\n[chorus]\nRock around the fireplace, ring that bell\nChristmas is coming and all is well\nShake off the cold and kick off your shoes\nThere's no such thing as the wintertime blues\n\n[bridge]\nOne more dance before the clock strikes twelve\nOne more song for the kids and the elves\n\n[chorus]\nRock around the fireplace, ring that bell\nChristmas is coming and all is well"},
+    {"name": "paper-stars", "title": "Paper Stars", "seconds": 150, "bpm": 92, "key": "G major",
+     "style": "gentle indie folk christmas song, fingerpicked acoustic guitar, glockenspiel, soft brushed drums, warm female vocal, intimate",
+     "lyrics": "[verse]\nWe cut out paper stars at the kitchen table\nGlitter on our fingers, glue upon the cable\nHung them in the window where the cold wind blows\nOne for every name that the whole house knows\n\n[chorus]\nAnd they shine, shine, little paper stars\nShowing every traveler where the doorway is\nThey are not much, but they are ours\nShine, shine, little paper stars\n\n[verse]\nSnow is on the porch and the kettle's singing\nSomewhere down the road all the bells are ringing\nYou come in from the dark with the frost in your hair\nAnd the stars in the window say you're welcome there\n\n[chorus]\nAnd they shine, shine, little paper stars\nShowing every traveler where the doorway is\nThey are not much, but they are ours\nShine, shine, little paper stars\n\n[outro]\nShine, shine, little paper stars"},
+    {"name": "pixel-christmas", "title": "Pixel Christmas", "seconds": 140, "bpm": 124, "key": "A major",
+     "style": "upbeat synth-pop christmas song with chiptune arpeggios, square wave lead, sleigh bells, four on the floor, bright female vocal",
+     "lyrics": "[verse]\nEight-bit snowflakes falling down the screen\nSixteen colors, the brightest you have seen\nA little blinking tree in the corner of the room\nPainting every pixel, red and green in bloom\n\n[chorus]\nIt's a pixel Christmas, square by square\nDrawing up a holiday out of thin air\nPress start, light the lights, everybody's there\nIt's a pixel Christmas, square by square\n\n[verse]\nFill the sky with stars with a single click\nZoom into the chimney, Santa's coming quick\nSave it to the disk so it lasts all year\nEvery frame a memory, every line is clear\n\n[chorus]\nIt's a pixel Christmas, square by square\nDrawing up a holiday out of thin air\nPress start, light the lights, everybody's there\nIt's a pixel Christmas, square by square\n\n[bridge]\nUndo the cold, redo the cheer\nLayer by layer, it's that time of year\n\n[chorus]\nIt's a pixel Christmas, square by square"},
+    {"name": "lantern-in-the-window", "title": "Lantern in the Window", "seconds": 160, "bpm": 92, "key": "F major",
+     "style": "classic 1950s crooner christmas ballad, lush string orchestra, soft big band horns, celesta, warm baritone male vocal",
+     "lyrics": "[verse]\nThe town is dressed in silver and the streets are hushed and white\nThe carolers have wandered home beneath the falling night\nI kept a lantern burning where the frosted windows are\nSo you could find your way to me by following its star\n\n[chorus]\nThere's a lantern in the window, there's a fire in the hearth\nThere's a place for you at Christmas, the warmest place on earth\nHowever far the road may be, however long the year\nThere's a lantern in the window, and I'll be waiting here\n\n[verse]\nThe snow will keep on falling and the bells will keep their chime\nThe clock upon the mantel never minds the passing time\nSo come in from the winter, love, and shake away the cold\nThe night is young, the tree is bright, and nothing here grows old\n\n[chorus]\nThere's a lantern in the window, there's a fire in the hearth\nThere's a place for you at Christmas, the warmest place on earth\nHowever far the road may be, however long the year\nThere's a lantern in the window, and I'll be waiting here"},
+    {"name": "midnight-sleigh-express", "title": "Midnight Sleigh Express", "seconds": 150, "bpm": 140, "key": "Bb major",
+     "style": "big band swing christmas song, brass section, walking bass, swing drums, sleigh bells, male and female vocal duet",
+     "lyrics": "[verse]\nAll aboard the midnight sleigh express\nEight tiny reindeer in their Sunday best\nWe're leaving from the station at a quarter to three\nNext stop the chimney by your Christmas tree\n\n[chorus]\nRide, ride, ride on the sleigh express\nOver the rooftops, through the snowy mess\nHold on to your hat and hold on to me\nWe'll be home by morning, just you wait and see\n\n[verse]\nThe conductor's got a beard as white as snow\nHe punches every ticket with a ho ho ho\nThe dining car is serving up a cookie and a cup\nAnd every time we hit a cloud we bounce a little up\n\n[chorus]\nRide, ride, ride on the sleigh express\nOver the rooftops, through the snowy mess\nHold on to your hat and hold on to me\nWe'll be home by morning, just you wait and see\n\n[bridge]\nChoo choo jingle, whistle and a bell\nThe north wind's blowing and we're riding it well\n\n[chorus]\nRide, ride, ride on the sleigh express"},
+    {"name": "cocoa-and-candlelight", "title": "Cocoa and Candlelight", "seconds": 150, "bpm": 80, "key": "Eb major",
+     "style": "lofi jazz christmas song, mellow rhodes electric piano, soft upright bass, brushed snare, vinyl warmth, smooth soft female vocal",
+     "lyrics": "[verse]\nBlanket on the sofa and the snow outside the glass\nWatching all the neighbors and their headlights as they pass\nNothing on the calendar and nowhere I need to be\nJust a mug of something warm and a little Christmas tree\n\n[chorus]\nCocoa and candlelight\nSlow and easy, soft and bright\nThe world can wait till the morning light\nCocoa and candlelight\n\n[verse]\nRecord on the turntable is spinning out a tune\nShadows on the ceiling and a silver slice of moon\nYou are humming off the key and I don't mind at all\nThe whole wide winter's quiet and we're happy and we're small\n\n[chorus]\nCocoa and candlelight\nSlow and easy, soft and bright\nThe world can wait till the morning light\nCocoa and candlelight"},
+    {"name": "every-light-on-maple-street", "title": "Every Light on Maple Street", "seconds": 150, "bpm": 108, "key": "D major",
+     "style": "country christmas song, pedal steel guitar, fiddle, acoustic guitar strum, sleigh bells, warm male country vocal",
+     "lyrics": "[verse]\nThe Johnsons put a reindeer on the roof again this year\nThe Garcias strung the oak tree from the bottom to the top\nOld man Peterson complains about the brightness and the cheer\nBut every year he's out there and he never wants to stop\n\n[chorus]\nEvery light on Maple Street is shining\nRed and green and gold from door to door\nYou can see it from the highway, you can see it from the sky\nEvery light on Maple Street, and a few more\n\n[verse]\nThe kids are counting candy canes along the picket fence\nThe snowmen have their scarves on and they're standing in a row\nThe power company is worried and it doesn't make much sense\nBut nobody on Maple Street has ever told them no\n\n[chorus]\nEvery light on Maple Street is shining\nRed and green and gold from door to door\nYou can see it from the highway, you can see it from the sky\nEvery light on Maple Street, and a few more"},
+    {"name": "bells-over-the-harbor", "title": "Bells Over the Harbor", "seconds": 150, "bpm": 96, "key": "D major",
+     "style": "christmas choral anthem, full choir with children's choir, orchestra, church bells, timpani, uplifting and majestic",
+     "lyrics": "[verse]\nBells over the harbor, ringing through the snow\nCalling every sailor home, wherever they may go\nCandles in the windows, lanterns on the quay\nGlory in the morning light upon the winter sea\n\n[chorus]\nRing out, ring out, the night is done\nThe long dark winter turns toward the sun\nRing out, ring out, for everyone\nPeace on the harbor, the day has come\n\n[verse]\nFishermen and children gather on the shore\nSinging out the songs their mothers sang before\nEvery boat is anchored, every heart is near\nGlory in the morning light, the dawn of a new year\n\n[chorus]\nRing out, ring out, the night is done\nThe long dark winter turns toward the sun\nRing out, ring out, for everyone\nPeace on the harbor, the day has come"},
+    {"name": "reindeer-riot", "title": "Reindeer Riot", "seconds": 120, "bpm": 180, "key": "E major",
+     "style": "fast pop punk christmas song, loud distorted guitars, driving drums, sleigh bells, shouted gang vocals, energetic male vocal",
+     "lyrics": "[verse]\nRudolph's got a mohawk and Dasher's got a band\nThey're playing in the garage and it's getting out of hand\nComet's on the drum kit and Cupid's on the bass\nBlitzen's doing backflips all around the place\n\n[chorus]\nIt's a reindeer riot on Christmas Eve\nNobody's sleeping and nobody wants to leave\nTurn it up, turn it up, shake the snow from the trees\nIt's a reindeer riot on Christmas Eve\n\n[verse]\nSanta's in the doorway with his hands upon his hips\nBut he's tapping out the rhythm with a smile upon his lips\nOne more song, he tells them, then it's time to fly\nAnd they kick into the chorus as they launch into the sky\n\n[chorus]\nIt's a reindeer riot on Christmas Eve\nNobody's sleeping and nobody wants to leave\nTurn it up, turn it up, shake the snow from the trees\nIt's a reindeer riot on Christmas Eve"},
+    {"name": "winter-wishlist", "title": "Winter Wishlist", "seconds": 140, "bpm": 132, "key": "G major",
+     "style": "1960s girl group christmas pop, wall of sound, castanets, sleigh bells, big drums, piano, joyful female lead with backing harmonies",
+     "lyrics": "[verse]\nI wrote a little letter and I sealed it with a kiss\nI didn't ask for diamonds and I didn't ask for this\nI only want a snowfall and a song that we can share\nAnd you beside the window when the lights are in the air\n\n[chorus]\nThat's my winter wishlist, oh oh\nJust you and me and mistletoe\nThat's my winter wishlist, don't you know\nEverything I want is you below the falling snow\n\n[verse]\nThe shops are full of ribbons and the streets are full of cheer\nThe whole town's going crazy at this time of every year\nBut I don't need a present that is wrapped up in a bow\nI only need you near me when the winter winds blow\n\n[chorus]\nThat's my winter wishlist, oh oh\nJust you and me and mistletoe\nThat's my winter wishlist, don't you know\nEverything I want is you below the falling snow"},
+    {"name": "the-quiet-snow", "title": "The Quiet Snow", "seconds": 150, "bpm": 70, "key": "Ab major",
+     "style": "slow solo piano christmas ballad, soft strings, gentle and tender, emotional female vocal, wintry and peaceful",
+     "lyrics": "[verse]\nThe quiet snow is falling on the houses in the dark\nIt covers up the footprints that we left across the park\nAnd every year is passing like the flakes that disappear\nBut somehow, on this one night, the ones we lost are near\n\n[chorus]\nSo leave a candle burning, leave a chair beside the fire\nLet the old songs gather like a soft and distant choir\nThe quiet snow is falling, and it's all I need to know\nThat love is never far away beneath the quiet snow\n\n[verse]\nThe kettle on the stove and the photos on the wall\nThe ornaments we made when we were barely three feet tall\nThe world outside is sleeping and the stars are burning low\nAnd I can hear you laughing in the quiet of the snow\n\n[chorus]\nSo leave a candle burning, leave a chair beside the fire\nLet the old songs gather like a soft and distant choir\nThe quiet snow is falling, and it's all I need to know\nThat love is never far away beneath the quiet snow"},
+    {"name": "gingerbread-groove", "title": "Gingerbread Groove", "seconds": 140, "bpm": 108, "key": "E minor",
+     "style": "funky christmas song, slap bass, wah guitar, horn section stabs, sleigh bells, tight funk drums, soulful male vocal",
+     "lyrics": "[verse]\nThe oven's getting hot and the kitchen's getting loud\nThe gingerbread is rising and it's drawing quite a crowd\nWe got icing on the ceiling, we got sprinkles on the floor\nAnd the cookie men are dancing their way out the door\n\n[chorus]\nDo the gingerbread groove, get down, get down\nShake it like a snowflake all over town\nDo the gingerbread groove, now don't you frown\nIt's Christmas and the whole world's spinning round\n\n[verse]\nThe candy cane is sliding and the peppermint is too\nThe marshmallows are bouncing like they've got nothing to do\nGrandma's got the moves and she's showing us the way\nWe're gonna groove until the morning of Christmas Day\n\n[chorus]\nDo the gingerbread groove, get down, get down\nShake it like a snowflake all over town\nDo the gingerbread groove, now don't you frown\nIt's Christmas and the whole world's spinning round"}
+  ],
+
+  "_beds": "Instrumental music, Stable Audio 3 (--music). Needs a ComfyUI started with --force-fp32 (AGENTS.md gotcha 11).",
+  "beds": [
+    {"name": "music-box-lullaby", "seconds": 75, "prompt": "gentle christmas music box lullaby with celesta and soft strings, snow falling, warm and peaceful, instrumental"},
+    {"name": "sleigh-bell-jazz-trio", "seconds": 90, "prompt": "festive christmas jazz trio, swinging piano, upright bass, brushed drums, sleigh bells, cozy and upbeat, instrumental"},
+    {"name": "christmas-morning-orchestra", "seconds": 80, "prompt": "joyful christmas morning orchestral music, strings, glockenspiel, french horns, sleigh bells, sense of wonder, instrumental"},
+    {"name": "lofi-snow-day", "seconds": 90, "prompt": "lofi hip hop christmas beat, mellow rhodes, vinyl crackle, soft sleigh bells, relaxed and cozy, instrumental"},
+    {"name": "celtic-winter", "seconds": 80, "prompt": "celtic winter folk tune, harp, tin whistle, fiddle, bodhran, festive and warm, instrumental"},
+    {"name": "fireside-guitar", "seconds": 80, "prompt": "warm fingerpicked acoustic guitar christmas instrumental, crackling fireplace mood, intimate and gentle"},
+    {"name": "christmas-eve-cathedral", "seconds": 90, "prompt": "christmas eve in a cathedral, pipe organ, distant church bells, choir pads, reverent and glowing, instrumental"},
+    {"name": "synthwave-snowfall", "seconds": 80, "prompt": "retro synthwave christmas instrumental, warm analog synths, arpeggios, sleigh bells, gated snare, nostalgic 80s"},
+    {"name": "big-band-holiday", "seconds": 90, "prompt": "big band swing christmas instrumental, brass section, saxophones, walking bass, sleigh bells, joyful and bouncy"},
+    {"name": "winter-night-ambient", "seconds": 90, "prompt": "ambient winter night, soft evolving pads, distant bells, gentle piano notes, snowfall, calm, instrumental"},
+    {"name": "handbell-choir", "seconds": 70, "prompt": "christmas handbell choir playing a bright original carol, ringing bells, joyful, instrumental"},
+    {"name": "toy-workshop-polka", "seconds": 75, "prompt": "playful christmas toy workshop polka, accordion, tuba, glockenspiel, woodblocks, sleigh bells, cheerful, instrumental"}
+  ]
+}

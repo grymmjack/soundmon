@@ -366,6 +366,8 @@ MOOD_METERS = {
     "serene":     ("3/4", "6/8", "4/4"),
     "grand":      ("4/4", "3/4", "12/8"),
     "wondrous":   ("6/8", "12/8", "3/4"),
+    "festive":    ("3/4", "6/8", "4/4", "2/4"),
+    "wintry":     ("3/4", "6/8", "4/4"),
 }
 
 # Bass rhythm styles, as functions of the meter's grid. This is the single
@@ -448,6 +450,8 @@ MOOD_KITS = {
     "serene":     ("none", "hatsonly", "sparse"),
     "grand":      ("march", "halftime", "tribal"),
     "wondrous":   ("hatsonly", "waltz", "sparse"),
+    "festive":    ("gallop", "waltz", "backbeat"),
+    "wintry":     ("none", "hatsonly", "sparse"),
 }
 
 

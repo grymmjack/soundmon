@@ -365,6 +365,8 @@ MOOD_GM = {
     "serene":     (74, 89, 43),    # recorder, warm pad
     "grand":      (61, 52, 43),    # brass, choir
     "wondrous":   (9, 46, 43),     # glockenspiel, harp
+    "festive":    (10, 0, 32),     # music box, piano, acoustic bass
+    "wintry":     (8, 89, 43),     # celesta, warm pad
 }
 DRUM_GM = {"k": 36, "s": 38, "h": 42}
 

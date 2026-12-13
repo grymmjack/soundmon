@@ -160,6 +160,31 @@ def main():
     _ev, bars, spb, *_r = _plan(_ca(seconds=0.5), 1)
     check("--chip --seconds 0.5 makes 1-2 bars", bars <= 2, f"{bars} bars, {bars * spb:.1f}s")
 
+    # arrange.py (season packs): every style writes a MIDI that plays back as long
+    # as it says, at its tempo, every note in range; a typed bar that doesn't add
+    # up is refused rather than shifting the rest of the tune.
+    import arrange
+    import midi as _mid
+    import tempfile
+    tune = arrange.parse_notes("C5:1.5 Bb4:.5 A4:1 G4 | F4 G4 A4 F4 | G4:2 A4 | F4:4", "4/4",
+                               key="F major", title="t", chords="F | F | C7 F | F")
+    bad_len = []
+    with tempfile.TemporaryDirectory() as td:
+        for st in arrange.STYLES:
+            arr, qbpm, meta = arrange.arrange(tune, st, "selfcheck/" + st)
+            f = arrange.write(os.path.join(td, st + ".mid"), arr, tune, qbpm, title=st)
+            n, _d, info = _mid.to_timed_events(f, start_frac=0.0)
+            if abs(info["duration"] - meta["seconds"]) > 0.6 or abs(info["bpm"] - qbpm) > 0.5 \
+                    or any(not 0 <= x["pitch"] < 128 for x in n):
+                bad_len.append((st, round(info["duration"], 1), round(meta["seconds"], 1)))
+    try:
+        arrange.parse_notes("C4:1 D4 E4 | F4:3", "4/4", title="short bar")
+        refused = False
+    except ValueError:
+        refused = True
+    check("arrange.py writes every style at its stated length, and refuses a bar that doesn't add up",
+          not bad_len and refused, f"length/tempo off: {bad_len}, bad bar refused: {refused}")
+
     # DC blocking must not depend on scipy: the fallback subtracted the mean,
     # which CREATES a step at both ends of the file.
     x = np.random.default_rng(5).standard_normal(5000) + 0.3

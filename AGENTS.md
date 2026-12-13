@@ -543,6 +543,39 @@ Aliases live in `servers.json` (gitignored — real LAN IPs stay out of the repo
   listen.clip_of goes through `here()`; walked paths come back through `indexed()`. Used to run
   `--listen` on rtx's WSL (`/mnt/e`) against an index made over the share (`/mnt/windows/e`).
 
+## Season packs (`arrange.py`, `tools/season.py`, `seasons/*.json`)
+
+Holiday music for DRAW (`ASSETS/MUSIC/SEASONS/<HOLIDAY>/<YEAR>/`). The how-to
+is `.claude/skills/season-pack/SKILL.md`; these are the rules behind it.
+
+- **Arrange public-domain tunes only, and write a new arrangement.**
+  `arrange.py` takes the melody alone (a named part of a source MIDI, or typed
+  notes), harmonizes it in its key and writes its own parts in one of eight
+  styles. Nothing else from the source file survives. A recipe tune without
+  `pd` is refused. In-copyright sources go in `inspire_only` and are never
+  opened for notes.
+- **The melody part is named in the recipe, never guessed.** The same table rule
+  as `chipfx.NAME_MAP`: hobbyist Christmas MIDIs put the tune on a "Greensleeves"
+  track, under a descant, or split across channels. Check the printed melody
+  (`season.py … show <tune>`) against the tune you know before trusting it.
+- **Quantizing the extracted melody is fine; quantizing `--from-midi` playback is
+  not.** An arrangement is a generated path on its own grid. A source played
+  live against the wrong metre needs `meter` + `stretch` + `quantize`.
+- **Harmony is restricted to the key's chords** (`key_chords`: diatonic chords,
+  V7, secondary dominants at a cost). Free chord detection on hobbyist files
+  picked a chromatic chord every beat.
+- **`--from-midi` reads only `--seconds` of a file (default 60).** Every full
+  render passes `--midi-start 0 --seconds 600`; without them a 3-minute
+  arrangement silently became its middle 60 s.
+- **Previews are levelled (−16 LUFS) for rating and nothing else.** A `.rad`
+  renders 12 dB under a song, and the louder take wins an A/B. The files that
+  ship are never touched.
+- **The tune owns its tempo, the style only leans** (`tempo` in the recipe,
+  `energy` per style). Style-owned bpm ranges clamped Silent Night to a gallop;
+  it was the first thing heard.
+- **Identity is `holiday/year/tune/style`**, so next year's pack from the same
+  recipe is different takes of the same arrangements.
+
 ## Run tools/selfcheck.py after touching an engine
 
 Assertions over the defects that broke SILENTLY in this repo — every one of

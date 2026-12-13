@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Season Music Rater</title>
+<meta name="claude:search" content="A listening desk for a seasonal music pack: every candidate track grouped by tune, each with a play button and a one-to-five star rating that saves as you go. Filters narrow it to one tune, one file format or what is still unrated. A music picker, rating sheet or audition list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* A listening desk: one sticky deck (what's playing, filters, progress), then
+   every group as a stack of rows - play, name, format, stars. The holiday's
+   palette comes from the recipe (theme), Christmas's is the default. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f7f4,#0b1f17);--panel:light-dark(#ffffff,#123126);--line:light-dark(#d5e2da,#24503f);
+  --ink:light-dark(#10241b,#eef5f0);--dim:light-dark(#4d6a5c,#a9c3b6);
+  --lead:light-dark(#0f5132,#1b6b47);--accent:light-dark(#b3122e,#ff5a6e);--gold:light-dark(#9a6b00,#f2c14e);
+  --title:"Mountains of Christmas",Georgia,serif;--body:"Nunito",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+header{background:var(--lead);color:#fff;padding:28px 16px 20px}
+header .in,main,.deck .in,footer{max-width:1100px;margin:0 auto}
+h1{font:700 clamp(34px,6vw,52px)/1.05 var(--title);margin:0 0 6px}
+.lede{margin:0;max-width:70ch;color:#e3f1e9}
+.warn{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff3;border-left:4px solid var(--gold);max-width:80ch}
+.warn:empty{display:none}
+.deck{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px}
+.now{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.now b{font-weight:800}
+.np{flex:1 1 260px;display:grid;gap:4px}
+.np span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;border-radius:4px;background:var(--line);cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px;width:0}
+.count{font-weight:800;color:var(--accent)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.filters button{flex:none}
+button{font:600 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:8px 16px 40px}
+section{margin-top:26px}
+h2{font:700 30px/1.1 var(--title);margin:0 0 4px;color:var(--lead)}
+:root:not([data-theme=light]) h2{color:light-dark(var(--lead),#8fd6ae)}
+.sub{color:var(--dim);margin:0 0 10px;font-size:14px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.row.playing{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.row.r4,.row.r5{border-left:6px solid var(--gold)}
+.row.r1,.row.r2{opacity:.62}
+.play{width:48px;height:48px;padding:0;border-radius:50%;font-size:18px;background:var(--lead);color:#fff;border:0}
+.name{font-weight:800}
+.fmt{display:inline-block;font:800 12px var(--body);padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:2px;background:var(--line);color:var(--ink)}
+.meta{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:none;padding:0;min-height:44px;width:36px;font-size:24px;color:var(--line);border-radius:8px}
+.stars button.lit{color:var(--gold)}
+.stars button:hover{color:var(--accent)}
+.empty{color:var(--dim);font-style:italic}
+footer{padding:0 16px 60px}
+textarea{width:100%;min-height:140px;font:13px/1.45 ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#save{color:var(--dim);font-size:14px}
+#save.bad{color:var(--accent)}
+@media(max-width:600px){.row{grid-template-columns:52px minmax(0,1fr)}.stars{grid-column:1/-1;justify-content:flex-end}}
+@media(prefers-reduced-motion:no-preference){button,.row{transition:border-color .15s,background .15s,opacity .15s}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1 id="h1">Season music</h1>
+  <p class="lede" id="lede">Every candidate for this season's pack. Press ▶ to hear one, then give it stars: 4 or 5 goes into DRAW, 1 or 2 is out. Ratings save as you go.</p>
+  <p class="warn" id="warn"></p>
+</div></header>
+
+<div class="deck"><div class="in">
+  <div class="now">
+    <button class="play" id="pp" aria-label="Play or pause">▶</button>
+    <div class="np"><span id="nowname">Nothing playing</span><div class="bar" id="bar"><i id="fill"></i></div></div>
+    <span><span class="count" id="rated">0</span> of <span id="total">0</span> rated, <span class="count" id="kept">0</span> keepers</span>
+    <button id="auto" aria-pressed="true" class="on">Auto-next</button>
+  </div>
+  <div class="filters" id="groups"></div>
+  <div class="filters" id="fmts"></div>
+</div></div>
+
+<main id="main"></main>
+
+<footer><div class="in">
+  <h2>Your ratings</h2>
+  <p class="sub">The list season.py's <b>promote</b> step reads. It saves on its own; copy it only if saving is off in this view.</p>
+  <div class="tools"><button id="copy">Copy</button><span id="save">connecting…</span></div>
+  <textarea id="out" readonly></textarea>
+</div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTime = s => { s = Math.round(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const T = D.theme || {};
+for (const [k, v] of Object.entries(T)) document.documentElement.style.setProperty("--" + k, v);
+document.title = `${D.label} ${D.year} music rater`;
+$("h1").textContent = `${(D.emoji || [])[0] || ""} ${D.label} ${D.year}`.trim();
+$("lede").textContent = `${D.items.length} candidates for DRAW's ${D.label} ${D.year} playlist. Press ▶ to hear one, then give it stars: 4 or 5 goes into the pack, 1 or 2 is out. Ratings save as you go. MIDI files are heard here through OPL3 FM, the way DRAW plays MIDI with no soundfont set; every preview is levelled, so judge the music, not the volume.`;
+$("warn").textContent = D.warn || "";
+
+const ratings = {};
+let group = "All", fmt = "All", unratedOnly = false, cur = null, db = null;
+const audio = new Audio();
+const groups = ["All", ...new Set(D.items.map(i => i.group)), "Unrated"];
+const fmts = ["All", ...new Set(D.items.map(i => i.format))];
+$("total").textContent = D.items.length;
+
+function chips(el, list, get, set) {
+  el.innerHTML = list.map(g => `<button data-v="${esc(g)}" class="${get() === g || (g === "Unrated" && unratedOnly) ? "on" : ""}">${esc(g)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b) { set(b.dataset.v); render(); } };
+}
+function visible() {
+  return D.items.filter(i => (group === "All" || i.group === group) && (fmt === "All" || i.format === fmt) && (!unratedOnly || !ratings[i.id]));
+}
+function row(i) {
+  const r = ratings[i.id] || 0;
+  return `<div class="row r${r}${cur === i.id ? " playing" : ""}" id="row-${esc(i.id)}">
+    <button class="play" data-play="${esc(i.id)}" aria-label="Play ${esc(i.title)}">${cur === i.id && !audio.paused ? "❚❚" : "▶"}</button>
+    <div><div class="name">${esc(i.label)}<span class="fmt">${esc(i.format)}</span></div>
+      <div class="meta">${fmtTime(i.seconds)} · ${esc(i.note)}</div></div>
+    <div class="stars" role="group" aria-label="Rate ${esc(i.title)}">${[1,2,3,4,5].map(n => `<button data-rate="${esc(i.id)}" data-n="${n}" class="${n <= r ? "lit" : ""}" aria-label="${n} star${n > 1 ? "s" : ""}" aria-pressed="${n === r}">★</button>`).join("")}</div>
+  </div>`;
+}
+function render() {
+  chips($("groups"), groups, () => group, v => { if (v === "Unrated") unratedOnly = !unratedOnly; else { group = v; } });
+  chips($("fmts"), fmts, () => fmt, v => { fmt = v; });
+  const vis = visible();
+  const by = {};
+  vis.forEach(i => (by[i.group] ||= []).push(i));
+  $("main").innerHTML = Object.keys(by).length ? Object.entries(by).map(([g, items]) => {
+    const kind = items[0].kind;
+    const sub = kind === "arranged" ? "The tune arranged anew, in each style." : kind === "song" ? "Original songs with sung lyrics." : kind === "bed" ? "Instrumental music." : "Composed from scratch for the chips.";
+    return `<section><h2>${esc(g)}</h2><p class="sub">${sub}</p>${items.map(row).join("")}</section>`;
+  }).join("") : `<p class="empty">Nothing left here - every one is rated.</p>`;
+  const vals = Object.values(ratings);
+  $("rated").textContent = vals.filter(Boolean).length;
+  $("kept").textContent = vals.filter(v => v >= 4).length;
+  $("out").value = JSON.stringify(Object.fromEntries(D.items.filter(i => ratings[i.id]).map(i => [i.id, ratings[i.id]])), null, 1);
+  $("pp").textContent = audio.paused ? "▶" : "❚❚";
+}
+function play(id) {
+  const it = D.items.find(i => i.id === id);
+  if (!it) return;
+  if (cur === id) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); render(); return; }
+  cur = id;
+  audio.src = "p/" + encodeURIComponent(id) + ".mp3";
+  audio.play().catch(() => {});
+  $("nowname").textContent = `${it.title} (${it.format})`;
+  render();
+}
+async function rate(id, n) {
+  ratings[id] = ratings[id] === n ? 0 : n;
+  render();
+  if (!db) return;
+  try {
+    if (ratings[id]) await db.doc("ratings/" + id).set({ rating: ratings[id], at: Date.now() });
+    else await db.doc("ratings/" + id).delete();
+    setSave("saved");
+  } catch (e) { setSave("couldn't save (" + (e.code || "error") + ") - copy the list below", true); }
+}
+function setSave(t, bad) { $("save").textContent = t; $("save").className = bad ? "bad" : ""; }
+function next() {
+  const vis = visible();
+  const k = vis.findIndex(i => i.id === cur);
+  const rest = vis.slice(k + 1).concat(vis.slice(0, k + 1)).filter(i => !ratings[i.id] && i.id !== cur);
+  if (rest[0]) { play(rest[0].id); document.getElementById("row-" + rest[0].id)?.scrollIntoView({ block: "nearest" }); }
+}
+$("main").onclick = e => {
+  const p = e.target.closest("[data-play]"); if (p) return play(p.dataset.play);
+  const r = e.target.closest("[data-rate]"); if (r) return rate(r.dataset.rate, +r.dataset.n);
+};
+$("pp").onclick = () => { if (cur) play(cur); else { const v = visible()[0]; if (v) play(v.id); } };
+$("auto").onclick = e => { const on = !e.target.classList.contains("on"); e.target.classList.toggle("on", on); e.target.setAttribute("aria-pressed", on); };
+$("bar").onclick = e => { if (audio.duration) audio.currentTime = audio.duration * (e.offsetX / e.currentTarget.clientWidth); };
+audio.ontimeupdate = () => { $("fill").style.width = (audio.duration ? 100 * audio.currentTime / audio.duration : 0) + "%"; };
+audio.onplay = audio.onpause = () => render();
+audio.onended = () => { if ($("auto").classList.contains("on")) next(); else render(); };
+$("copy").onclick = () => navigator.clipboard.writeText($("out").value).then(() => setSave("copied"), () => setSave("copy refused - select the text", true));
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.key === " ") { e.preventDefault(); $("pp").click(); }
+  else if (/^[1-5]$/.test(e.key) && cur) rate(cur, +e.key);
+  else if (e.key === "n") next();
+});
+render();
+
+(async () => {
+  const timer = setTimeout(() => setSave("ratings aren't saving in this view - copy the list below", true), 10000);
+  db = window.claude ? await window.claude.use("db") : null;
+  if (!db) { clearTimeout(timer); setSave("ratings aren't saving in this view - copy the list below", true); return; }
+  db.collection("ratings").onSnapshot(snap => {
+    clearTimeout(timer);
+    snap.docs.forEach(d => { const v = d.data(); if (v && v.rating) ratings[d.id] = v.rating; });
+    setSave("ratings save as you go (keys 1-5 rate what's playing, n skips)");
+    render();
+  }, e => { clearTimeout(timer); setSave("couldn't load saved ratings (" + (e.code || "error") + ")", true); });
+})();
+}
+</script>
+</body>
+</html>
